@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVARIO-GUARD - Pencegahan PCOS Remaja Obesitas</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Config for Theme Customization -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Hijau Pastel / Sage / Mint
+                        pastelGreen: {
+                            50: '#f1f7f4',    // Latar belakang sangat lembut
+                            100: '#e2ede7',   // Hijau pastel agak terang
+                            200: '#c9ded3',   // Kontainer pastel lembut
+                            300: '#a7caa2',   // Border atau aksen lembut
+                            600: '#528265',   // Hijau daun medium (legible)
+                            700: '#3e624c',   // Hijau gelap hangat untuk teks utama
+                            800: '#2b4435',   // Hijau gelap pekat
+                        },
+                        // Pink Pastel / Rose / Blush
+                        pastelPink: {
+                            50: '#fbf3f3',    // Pink pastel sangat lembut
+                            100: '#f7e7e7',   // Pink pastel kontainer
+                            200: '#f1cfcf',   // Pembatas / aksen pink
+                            300: '#e7abab',   // Pink pastel sedang
+                            500: '#d16a6a',   // Rose pink hangat
+                            600: '#b84d4d',   // Rose gelap (legible)
+                            700: '#943838',   // Pink marun teks utama
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for Beautiful Visuals -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .bg-grid {
+            background-size: 30px 30px;
+            background-image: linear-gradient(to right, rgba(82, 130, 101, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(82, 130, 101, 0.04) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-pastelGreen-50 text-pastelGreen-700 antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-pastelGreen-100/90 backdrop-blur-md border-b border-pastelGreen-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-pastelGreen-600 to-pastelPink-500 flex items-center justify-center text-white shadow-md shadow-pastelGreen-600/20">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight text-pastelGreen-800">OVARIO<span class="text-pastelPink-600">-GUARD</span></span>
+                        <p class="text-[9px] text-pastelGreen-600 tracking-wider font-semibold uppercase leading-none">Biosuplemen & Edukasi Preventif</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-pastelGreen-700">
+                    <a href="#beranda" class="hover:text-pastelPink-600 transition-colors">Beranda</a>
+                    <a href="#edukasi" class="hover:text-pastelPink-600 transition-colors">PCOS & Sains</a>
+                    <a href="#kalkulator" class="hover:text-pastelPink-600 transition-colors">Kalkulator Risiko</a>
+                    <a href="#produk" class="hover:text-pastelPink-600 transition-colors">Suplemen Kita</a>
+                    <a href="#ai-konsultasi" class="hover:text-pastelPink-700 transition-colors flex items-center space-x-1.5 bg-pastelPink-100 hover:bg-pastelPink-200 px-4 py-2 rounded-full border border-pastelPink-200 transition-all">
+                        <span class="w-2 h-2 rounded-full bg-pastelPink-500 animate-pulse"></span>
+                        <span>Tanya AI Guard</span>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 text-pastelGreen-700 hover:text-pastelGreen-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pastelGreen-100 border-t border-pastelGreen-200 px-4 py-4 space-y-3 shadow-lg">
+            <a href="#beranda" class="block text-pastelGreen-800 hover:text-pastelPink-600 font-medium py-1">Beranda</a>
+            <a href="#edukasi" class="block text-pastelGreen-800 hover:text-pastelPink-600 font-medium py-1">PCOS & Sains</a>
+            <a href="#kalkulator" class="block text-pastelGreen-800 hover:text-pastelPink-600 font-medium py-1">Kalkulator Risiko</a>
+            <a href="#produk" class="block text-pastelGreen-800 hover:text-pastelPink-600 font-medium py-1">Suplemen Kita</a>
+            <a href="#ai-konsultasi" class="block text-pastelPink-700 bg-pastelPink-100 hover:bg-pastelPink-200 font-semibold py-2 px-3 rounded-lg flex items-center justify-between">
+                <span>Tanya AI Guard</span>
+                <i class="fa-solid fa-robot"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section id="beranda" class="relative overflow-hidden bg-grid py-12 lg:py-24 bg-gradient-to-b from-pastelGreen-100 to-pastelPink-50/40">
+            <!-- Decorative blur shapes -->
+            <div class="absolute top-1/4 left-1/10 w-96 h-96 bg-pastelGreen-200/50 rounded-full blur-3xl -z-10 animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/10 w-96 h-96 bg-pastelPink-200/40 rounded-full blur-3xl -z-10"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center space-x-2 bg-pastelPink-100 border border-pastelPink-200 text-pastelPink-700 text-xs px-3 py-1.5 rounded-full font-bold">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Edukasi Kesehatan Reproduksi Preventif</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-pastelGreen-800 leading-[1.1]">
+                            Lindungi Masa Depan Reproduksi dari <span class="text-pastelPink-600">PCOS</span> sejak Remaja
+                        </h1>
+                        <p class="text-base sm:text-lg text-pastelGreen-700 max-w-xl leading-relaxed">
+                            Formulasi inovatif berbasis mikroenkapsulasi ekstrak <strong class="text-pastelGreen-800 font-semibold">Sambiloto</strong> dan <strong class="text-pastelGreen-800 font-semibold">Temulawak</strong>. Dirancang khusus dalam sediaan kapsul lunak premium untuk menekan risiko sindrom ovarium polikistik pada remaja putri dengan obesitas secara alami dan ilmiah.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+                            <a href="#kalkulator" class="bg-pastelGreen-600 hover:bg-pastelGreen-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-pastelGreen-600/20 hover:shadow-pastelGreen-700 transition-all text-center flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-calculator text-sm"></i>
+                                <span>Cek Risiko PCOS Gratis</span>
+                            </a>
+                            <a href="#edukasi" class="bg-pastelPink-100 hover:bg-pastelPink-200 border border-pastelPink-200 text-pastelPink-700 font-bold px-6 py-3.5 rounded-xl transition-all text-center flex items-center justify-center space-x-2">
+                                <span>Pelajari Sains Bahan</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+
+                        <!-- Statistics/Impact -->
+                        <div class="grid grid-cols-3 gap-4 pt-8 border-t border-pastelGreen-200">
+                            <div>
+                                <span class="block text-2xl sm:text-3xl font-bold text-pastelGreen-800">70%+</span>
+                                <span class="text-xs text-pastelGreen-600">Kasus PCOS tak terdiagnosis sejak dini</span>
+                            </div>
+                            <div>
+                                <span class="block text-2xl sm:text-3xl font-bold text-pastelGreen-600">2x Lipat</span>
+                                <span class="text-xs text-pastelGreen-600">Risiko PCOS pada remaja obesitas</span>
+                            </div>
+                            <div>
+                                <span class="block text-2xl sm:text-3xl font-bold text-pastelPink-600">100%</span>
+                                <span class="text-xs text-pastelGreen-600">Bahan alami terekstraksi optimal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Section with WhatsApp Image -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative mx-auto max-w-sm lg:max-w-none">
+                            <!-- Background Accent Gradient -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-pastelGreen-300 to-pastelPink-300 rounded-3xl transform rotate-3 scale-95 opacity-40 filter blur-xl"></div>
+                            
+                            <!-- Real Product Container Frame (No raw white, using very soft pastelPink-50) -->
+                            <div class="relative bg-pastelPink-50/95 border border-pastelPink-200 rounded-3xl shadow-2xl p-4 overflow-hidden transition-all duration-300 hover:shadow-pastelGreen-600/10 hover:border-pastelGreen-300 group">
+                                <div class="relative rounded-2xl overflow-hidden bg-pastelGreen-100/50 border border-pastelGreen-200">
+                                    <!-- High-Fidelity Product Mockup Image -->
+                                    <img 
+                                        src="WhatsApp Image 2026-05-14 at 23.42.11 (1)_2.jpeg" 
+                                        alt="Ovario-Guard Biosuplemen Mikroenkapsulasi Sambiloto & Temulawak" 
+                                        class="w-full h-auto object-cover transform duration-700 group-hover:scale-105"
+                                        onerror="this.src='https://placehold.co/800x500/e3ece8/528265?text=Ovario-Guard+Premium+Softgel'"
+                                    />
+                                    
+                                    <!-- Embedded Badges -->
+                                    <div class="absolute top-3 left-3 flex flex-col gap-2">
+                                        <span class="bg-pastelGreen-700/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md backdrop-blur-sm">
+                                            <i class="fa-solid fa-circle-check mr-1"></i> Formulasi Kapsul Lunak
+                                        </span>
+                                        <span class="bg-pastelPink-600/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md backdrop-blur-sm">
+                                            <i class="fa-solid fa-shield-heart mr-1"></i> Prevensi PCOS Remaja
+                                        </span>
+                                    </div>
+                                    
+                                    <!-- Hover Overlay Info -->
+                                    <div class="absolute inset-0 bg-pastelGreen-800/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                                        <div class="text-center text-white space-y-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                            <span class="inline-block w-8 h-8 rounded-full bg-pastelPink-500 flex items-center justify-center text-white mx-auto"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                                            <p class="font-bold text-sm text-pastelPink-50">Kemasan Ovario-Guard Asli</p>
+                                            <p class="text-[10px] text-pastelPink-100">Isi: 30 Kapsul Lunak (5 strip @ 6 kapsul)</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mini Tech Spec Box below image -->
+                                <div class="mt-4 pt-3 border-t border-pastelPink-200 flex items-center justify-between text-xs text-pastelGreen-700">
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-fingerprint text-pastelPink-500"></i> Terverifikasi Edu-Guard</span>
+                                    <span class="font-bold text-pastelGreen-800 bg-pastelGreen-200 px-2.5 py-0.5 rounded-md">Mikroenkapsulasi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Edukasi -->
+        <section id="edukasi" class="py-20 bg-pastelPink-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-4">
+                    <span class="text-pastelPink-600 text-sm font-extrabold uppercase tracking-widest block">Dasar Keilmuan</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-pastelGreen-800">Mengapa Remaja Obesitas Rentan PCOS?</h2>
+                    <p class="text-pastelGreen-600">Hubungan timbal-balik antara kelebihan berat badan (adipositas), metabolisme hormon insulin, dan fungsi ovarium.</p>
+                </div>
+
+                <!-- Interactive Tabbed Science Explorer -->
+                <div class="mt-12 bg-pastelGreen-100 border border-pastelGreen-200 rounded-3xl p-6 sm:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                        <!-- Navigation tabs -->
+                        <div class="lg:col-span-4 space-y-3">
+                            <button onclick="switchTab('pcos-obese')" id="tab-pcos-obese" class="w-full text-left p-4 rounded-xl font-bold transition-all border flex items-center space-x-4 bg-pastelPink-50 border-pastelPink-300 shadow-sm text-pastelPink-700">
+                                <span class="w-10 h-10 rounded-lg bg-pastelPink-200 flex items-center justify-center text-pastelPink-700 text-lg"><i class="fa-solid fa-droplet"></i></span>
+                                <div>
+                                    <span class="block text-sm">Resistensi Insulin & Obesitas</span>
+                                    <span class="text-xs font-normal text-pastelGreen-600">Mata rantai utama pemicu PCOS</span>
+                                </div>
+                            </button>
+                            
+                            <button onclick="switchTab('sambiloto-science')" id="tab-sambiloto-science" class="w-full text-left p-4 rounded-xl font-bold transition-all border flex items-center space-x-4 bg-transparent border-transparent text-pastelGreen-700 hover:bg-pastelPink-50/60">
+                                <span class="w-10 h-10 rounded-lg bg-pastelGreen-200/70 flex items-center justify-center text-pastelGreen-600 text-lg"><i class="fa-solid fa-leaf"></i></span>
+                                <div>
+                                    <span class="block text-sm">Sains Sambiloto</span>
+                                    <span class="text-xs font-normal text-pastelGreen-600">Andrografolida sebagai anti-androgenik</span>
+                                </div>
+                            </button>
+
+                            <button onclick="switchTab('temulawak-science')" id="tab-temulawak-science" class="w-full text-left p-4 rounded-xl font-bold transition-all border flex items-center space-x-4 bg-transparent border-transparent text-pastelGreen-700 hover:bg-pastelPink-50/60">
+                                <span class="w-10 h-10 rounded-lg bg-pastelGreen-200/70 flex items-center justify-center text-pastelGreen-600 text-lg"><i class="fa-solid fa-seedling"></i></span>
+                                <div>
+                                    <span class="block text-sm">Sains Temulawak</span>
+                                    <span class="text-xs font-normal text-pastelGreen-600">Kurkumin untuk kelancaran ovulasi</span>
+                                </div>
+                            </button>
+
+                            <button onclick="switchTab('microcapsule-tech')" id="tab-microcapsule-tech" class="w-full text-left p-4 rounded-xl font-bold transition-all border flex items-center space-x-4 bg-transparent border-transparent text-pastelGreen-700 hover:bg-pastelPink-50/60">
+                                <span class="w-10 h-10 rounded-lg bg-pastelGreen-200/70 flex items-center justify-center text-pastelGreen-600 text-lg"><i class="fa-solid fa-circle-nodes"></i></span>
+                                <div>
+                                    <span class="block text-sm">Sistem Mikroenkapsulasi</span>
+                                    <span class="text-xs font-normal text-pastelGreen-600">Teknologi pelapis fungsional (Maltodekstrin)</span>
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- Tab contents (No raw whites, using soft pastelPink-50) -->
+                        <div class="lg:col-span-8 bg-pastelPink-50 border border-pastelPink-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                            <!-- Content 1: PCOS Obese Link -->
+                            <div id="content-pcos-obese" class="tab-content space-y-4">
+                                <h3 class="text-2xl font-bold text-pastelGreen-800">Bagaimana Obesitas Mengganggu Ovarium?</h3>
+                                <p class="text-pastelGreen-700 leading-relaxed text-sm">
+                                    Jaringan lemak (adiposa) berlebih memproduksi hormon estrogen dan sitokin inflamasi tingkat rendah secara konstan. Kondisi ini menurunkan sensitivitas tubuh terhadap insulin. Akibatnya, pankreas memproduksi insulin ekstra (Hiperinsulinemia). 
+                                </p>
+                                <div class="bg-pastelPink-100 border-l-4 border-pastelPink-500 p-4 rounded-r-xl">
+                                    <p class="text-xs font-bold text-pastelPink-700">Dampak Langsung Hiperinsulinemia:</p>
+                                    <ul class="list-disc list-inside text-xs text-pastelPink-600 mt-2 space-y-1">
+                                        <li>Merangsang sel teka ovarium memproduksi hormon Androgen (hormon pria) berlebih.</li>
+                                        <li>Menghentikan perkembangan sel telur sehingga terhenti menjadi kista-kista kecil (Polikistik).</li>
+                                        <li>Menghentikan siklus haid alami (Amenorea) dan memicu jerawat hebat serta rambut halus berlebih.</li>
+                                    </ul>
+                                </div>
+                                <div class="flex items-center space-x-2 text-xs text-pastelGreen-700 font-bold bg-pastelGreen-100 px-3 py-2 rounded-lg border border-pastelGreen-200">
+                                    <i class="fa-solid fa-circle-check text-pastelGreen-600"></i>
+                                    <span>Solusi Preventif: Meningkatkan sensitivitas insulin dan meredam inflamasi ovarium.</span>
+                                </div>
+                            </div>
+
+                            <!-- Content 2: Sambiloto Science -->
+                            <div id="content-sambiloto-science" class="tab-content hidden space-y-4">
+                                <h3 class="text-2xl font-bold text-pastelGreen-800">Sambiloto (Andrographis paniculata): Agen Regulator Hormonal</h3>
+                                <p class="text-pastelGreen-700 leading-relaxed text-sm">
+                                    Senyawa aktif utama, <strong class="text-pastelGreen-800">Andrografolida</strong>, terbukti ilmiah dalam menekan ekspresi genetik yang berkaitan dengan produksi androgen berlebih di ovarium.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                                    <div class="border border-pastelGreen-200 rounded-xl p-3 bg-pastelGreen-100/50">
+                                        <span class="block font-bold text-pastelGreen-700 text-xs">Penurunan Insulin Resistensi</span>
+                                        <p class="text-[11px] text-pastelGreen-600 mt-1">Mengaktifkan jalur GLUT-4 untuk memudahkan glukosa masuk ke dalam sel tanpa butuh kelebihan insulin.</p>
+                                    </div>
+                                    <div class="border border-pastelGreen-200 rounded-xl p-3 bg-pastelGreen-100/50">
+                                        <span class="block font-bold text-pastelGreen-700 text-xs">Anti-Hiperandrogen</span>
+                                        <p class="text-[11px] text-pastelGreen-600 mt-1">Membantu menstabilkan sekresi hormon LH (Luteinizing Hormone) yang melompat tinggi pada penderita PCOS.</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs italic text-pastelPink-600">*Catatan: Rasa pahit yang ekstrem pada sambiloto murni seringkali membuat kepatuhan konsumsi remaja rendah. Oleh sebab itu, teknik mikroenkapsulasi sangat krusial.</p>
+                            </div>
+
+                            <!-- Content 3: Temulawak Science -->
+                            <div id="content-temulawak-science" class="tab-content hidden space-y-4">
+                                <h3 class="text-2xl font-bold text-pastelGreen-800">Temulawak (Curcuma xanthorrhiza): Booster Ovulasi Alami</h3>
+                                <p class="text-pastelGreen-700 leading-relaxed text-sm">
+                                    Mengandung <strong class="text-pastelGreen-800">Kurkuminoid</strong> dan minyak atsiri xanthorrhizol yang bekerja sinergis sebagai anti-oksidan kuat untuk menetralkan radikal bebas di sekitar sel telur.
+                                </p>
+                                <div class="bg-pastelPink-100/50 border-l-4 border-pastelPink-500 p-4 rounded-r-xl text-sm">
+                                    <p class="font-bold text-pastelPink-700 text-xs">Aksi Sinergis Kurkuminoid:</p>
+                                    <ol class="list-decimal list-inside text-xs text-pastelPink-600 mt-2 space-y-1">
+                                        <li>Menekan mediator inflamasi utama (TNF-alpha & IL-6) yang tinggi pada remaja obesitas.</li>
+                                        <li>Mendukung pematangan folikel ovarium agar matang sempurna dan siap ovulasi.</li>
+                                        <li>Memperbaiki profil lipid (lemak darah) yang biasanya terganggu pada pasien PCOS.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- Content 4: Microcapsule Tech -->
+                            <div id="content-microcapsule-tech" class="tab-content hidden space-y-4">
+                                <h3 class="text-2xl font-bold text-pastelGreen-800">Teknologi Mikroenkapsulasi: Kunci Keberhasilan Terapi</h3>
+                                <p class="text-pastelGreen-700 leading-relaxed text-sm">
+                                    Bahan aktif Sambiloto & Temulawak disalut dalam pelapis ukuran mikron (maltodekstrin & gum arab) menggunakan metode spray drying modern.
+                                </p>
+                                <div class="border border-pastelGreen-200 rounded-xl p-4 bg-pastelGreen-100/50">
+                                    <span class="block font-bold text-pastelGreen-800 text-xs mb-2">Mengapa Harus Ovario-Guard Mikroenkapsulasi?</span>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                                        <div class="bg-pastelPink-50 p-2 rounded-lg border border-pastelPink-200">
+                                            <span class="text-pastelPink-500 block text-lg font-bold"><i class="fa-solid fa-eye-slash"></i></span>
+                                            <span class="text-[10px] font-bold text-pastelGreen-800 block mt-1">Rasa Pahit Tertutup</span>
+                                            <span class="text-[9px] text-pastelGreen-600">Salut mikroskopis menyelimuti rasa pahit</span>
+                                        </div>
+                                        <div class="bg-pastelPink-50 p-2 rounded-lg border border-pastelPink-200">
+                                            <span class="text-pastelPink-500 block text-lg font-bold"><i class="fa-solid fa-hourglass-half"></i></span>
+                                            <span class="text-[10px] font-bold text-pastelGreen-800 block mt-1">Pelepasan Terkendali</span>
+                                            <span class="text-[9px] text-pastelGreen-600">Diserap lambat & optimal di usus</span>
+                                        </div>
+                                        <div class="bg-pastelPink-50 p-2 rounded-lg border border-pastelPink-200">
+                                            <span class="text-pastelPink-500 block text-lg font-bold"><i class="fa-solid fa-shield-virus"></i></span>
+                                            <span class="text-[10px] font-bold text-pastelGreen-800 block mt-1">Kapsul Lunak Premium</span>
+                                            <span class="text-[9px] text-pastelGreen-600">Mudah & nyaman ditelan remaja</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kalkulator Risiko PCOS -->
+        <section id="kalkulator" class="py-20 bg-pastelGreen-50 bg-grid border-y border-pastelGreen-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Penjelasan Kalkulator -->
+                    <div class="lg:col-span-5 space-y-6 flex flex-col justify-center">
+                        <span class="text-pastelPink-600 text-sm font-extrabold uppercase tracking-widest block">Skrining Mandiri</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-pastelGreen-800">Kalkulator Tingkat Risiko PCOS Remaja</h2>
+                        <p class="text-pastelGreen-700 leading-relaxed text-sm">
+                            Gunakan alat bantu berbasis algoritma klinis ringan ini untuk memperkirakan kerentanan remaja putri terhadap gangguan hormon PCOS.
+                        </p>
+                        <div class="space-y-4 text-xs">
+                            <div class="flex items-center space-x-3 bg-pastelPink-100 p-3 rounded-xl border border-pastelPink-200">
+                                <span class="text-pastelGreen-600 text-lg"><i class="fa-solid fa-lock"></i></span>
+                                <span class="text-pastelGreen-700">Privasi Anda Terjamin. Kami tidak menyimpan atau mengirimkan data sensitif Anda ke server manapun.</span>
+                            </div>
+                            <div class="flex items-center space-x-3 bg-pastelPink-100 p-3 rounded-xl border border-pastelPink-200">
+                                <span class="text-pastelPink-600 text-lg"><i class="fa-solid fa-circle-exclamation"></i></span>
+                                <span class="text-pastelPink-700">Hasil ini merupakan skrining awal penunjang edukasi preventif, bukan pengganti diagnosis medis dokter spesialis (Sp.OG).</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulir Kalkulator -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-pastelPink-100 border border-pastelPink-200 rounded-3xl p-6 sm:p-8 shadow-xl">
+                            <form id="pcos-calc-form" class="space-y-6">
+                                <!-- Step 1: Tinggi dan Berat Badan (BMI) -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-pastelGreen-800 uppercase tracking-wider mb-2">Berat Badan (kg)</label>
+                                        <div class="relative">
+                                            <input type="number" id="calc-weight" placeholder="65" required min="30" max="150" class="w-full bg-pastelGreen-50 border border-pastelGreen-200 rounded-xl px-4 py-3 text-sm text-pastelGreen-800 placeholder-pastelGreen-400 focus:outline-none focus:ring-2 focus:ring-pastelGreen-600/20 focus:border-pastelGreen-600 transition-all">
+                                            <span class="absolute right-4 top-3 text-xs text-pastelGreen-500 font-semibold">kg</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-pastelGreen-800 uppercase tracking-wider mb-2">Tinggi Badan (cm)</label>
+                                        <div class="relative">
+                                            <input type="number" id="calc-height" placeholder="155" required min="100" max="220" class="w-full bg-pastelGreen-50 border border-pastelGreen-200 rounded-xl px-4 py-3 text-sm text-pastelGreen-800 placeholder-pastelGreen-400 focus:outline-none focus:ring-2 focus:ring-pastelGreen-600/20 focus:border-pastelGreen-600 transition-all">
+                                            <span class="absolute right-4 top-3 text-xs text-pastelGreen-500 font-semibold">cm</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2: Siklus Menstruasi -->
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-bold text-pastelGreen-800 uppercase tracking-wider">Bagaimana Siklus Menstruasi Anda?</label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <label class="border border-pastelPink-200 bg-pastelGreen-50 rounded-xl p-3 flex items-center space-x-3 cursor-pointer hover:bg-pastelPink-50 transition-all">
+                                            <input type="radio" name="calc-menstruation" value="0" checked class="text-pastelGreen-600 focus:ring-pastelGreen-500">
+                                            <div class="text-xs">
+                                                <span class="block font-bold text-pastelGreen-800">Sangat Teratur</span>
+                                                <span class="text-pastelGreen-500 text-[10px]">Tiap 21-35 hari</span>
+                                            </div>
+                                        </label>
+                                        <label class="border border-pastelPink-200 bg-pastelGreen-50 rounded-xl p-3 flex items-center space-x-3 cursor-pointer hover:bg-pastelPink-50 transition-all">
+                                            <input type="radio" name="calc-menstruation" value="15" class="text-pastelGreen-600 focus:ring-pastelGreen-500">
+                                            <div class="text-xs">
+                                                <span class="block font-bold text-pastelGreen-800">Kadang Lambat</span>
+                                                <span class="text-pastelGreen-500 text-[10px]">Sering lompat 1-2 bulan</span>
+                                            </div>
+                                        </label>
+                                        <label class="border border-pastelPink-200 bg-pastelGreen-50 rounded-xl p-3 flex items-center space-x-3 cursor-pointer hover:bg-pastelPink-50 transition-all">
+                                            <input type="radio" name="calc-menstruation" value="30" class="text-pastelGreen-600 focus:ring-pastelGreen-500">
+                                            <div class="text-xs">
+                                                <span class="block font-bold text-pastelGreen-800">Sangat Jarang</span>
+                                                <span class="text-pastelGreen-500 text-[10px]">Kurang dari 9x setahun</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3: Gejala Fisik Hiperandrogen -->
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-bold text-pastelGreen-800 uppercase tracking-wider">Apakah Anda mengalami kondisi berikut? (Bisa Pilih > 1)</label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                        <label class="border border-pastelPink-200 bg-pastelGreen-50 rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-pastelPink-50">
+                                            <input type="checkbox" id="calc-hirsutism" value="15" class="rounded text-pastelGreen-600 focus:ring-pastelGreen-500 mt-0.5">
+                                            <div>
+                                                <span class="block font-bold text-pastelGreen-800">Hirsutisme</span>
+                                                <span class="text-pastelGreen-600 text-[10px]">Tumbuh rambut halus tebal di wajah, dagu, dada atau perut</span>
+                                            </div>
+                                        </label>
+                                        <label class="border border-pastelPink-200 bg-pastelGreen-50 rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-pastelPink-50">
+                                            <input type="checkbox" id="calc-acne" value="10" class="rounded text-pastelGreen-600 focus:ring-pastelGreen-500 mt-0.5">
+                                            <div>
+                                                <span class="block font-bold text-pastelGreen-800">Jerawat Parah</span>
+                                                <span class="text-pastelGreen-600 text-[10px]">Jerawat membandel & bernanah di rahang atau punggung</span>
+                                            </div>
+                                        </label>
+                                        <label class="border border-pastelPink-200 bg-pastelGreen-50 rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-pastelPink-50">
+                                            <input type="checkbox" id="calc-acanthosis" value="15" class="rounded text-pastelGreen-600 focus:ring-pastelGreen-500 mt-0.5">
+                                            <div>
+                                                <span class="block font-bold text-pastelGreen-800">Acanthosis Nigricans</span>
+                                                <span class="text-pastelGreen-600 text-[10px]">Kulit di tengkuk leher, ketiak atau selangkangan tampak menghitam/menebal</span>
+                                            </div>
+                                        </label>
+                                        <label class="border border-pastelPink-200 bg-pastelGreen-50 rounded-xl p-3 flex items-start space-x-3 cursor-pointer hover:bg-pastelPink-50">
+                                            <input type="checkbox" id="calc-heredity" value="10" class="rounded text-pastelGreen-600 focus:ring-pastelGreen-500 mt-0.5">
+                                            <div>
+                                                <span class="block font-bold text-pastelGreen-800">Faktor Keturunan</span>
+                                                <span class="text-pastelGreen-600 text-[10px]">Ibu atau saudara perempuan kandung memiliki riwayat PCOS / Diabetes</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="button" onclick="calculatePCOSRisk()" class="w-full bg-pastelGreen-600 hover:bg-pastelGreen-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md shadow-pastelGreen-600/20 text-center">
+                                    Hitung Skor Risiko Sekarang
+                                </button>
+                            </form>
+
+                            <!-- Kotak Hasil (Sembunyi secara default) -->
+                            <div id="calculator-result" class="hidden mt-6 border border-pastelPink-200 rounded-2xl p-6 bg-pastelPink-50 space-y-4">
+                                <div class="flex items-center justify-between border-b border-pastelPink-200 pb-3">
+                                    <span class="font-bold text-pastelGreen-800 text-sm">Hasil Analisis Risiko:</span>
+                                    <button onclick="resetCalculator()" class="text-xs text-pastelPink-600 font-semibold hover:underline">Ulangi</button>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="bg-pastelGreen-100 p-3 rounded-xl border border-pastelGreen-200 text-center">
+                                        <span class="text-[10px] text-pastelGreen-600 font-bold uppercase block">BMI Anda</span>
+                                        <span id="result-bmi" class="text-2xl font-extrabold text-pastelGreen-800">0.0</span>
+                                        <span id="result-bmi-cat" class="block text-[10px] text-pastelPink-600 font-bold mt-1">Obesitas</span>
+                                    </div>
+                                    <div id="result-status-card" class="p-3 rounded-xl text-center flex flex-col justify-center">
+                                        <span class="text-[10px] opacity-80 font-bold uppercase block">Kategori Risiko</span>
+                                        <span id="result-risk-level" class="text-2xl font-extrabold">Menengah</span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <span class="text-xs font-bold text-pastelGreen-800 block">Saran Rekomendasi Medis & Gaya Hidup:</span>
+                                    <p id="result-recommendation" class="text-pastelGreen-700 text-xs leading-relaxed"></p>
+                                </div>
+
+                                <!-- CTA Solusi Produk -->
+                                <div class="bg-gradient-to-tr from-pastelGreen-600 to-pastelGreen-700 rounded-xl p-4 text-white text-xs space-y-2 border border-pastelGreen-700">
+                                    <span class="font-bold block">Bagaimana Ovario-Guard Membantu Anda?</span>
+                                    <p class="opacity-90">Kombinasi Sambiloto dan Temulawak mikroenkapsulasi membantu meringankan beban metabolik, mengembalikan ritme sikatrisal sirkulasi hormon seksual, serta melindungi struktur ovarium Anda dari stres oksidatif radikal bebas.</p>
+                                    <a href="#produk" class="inline-block bg-pastelPink-100 text-pastelPink-700 font-bold px-3 py-1.5 rounded-lg mt-1 hover:bg-pastelPink-200 transition-all">Lihat Detail Produk</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Informasi Produk Ovario-Guard -->
+        <section id="produk" class="py-20 bg-pastelPink-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                    <span class="text-pastelPink-600 text-sm font-extrabold uppercase tracking-widest block">Inovasi Biosuplemen</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-pastelGreen-800">Ovario-Guard Biosuplemen</h2>
+                    <p class="text-pastelGreen-600">Formulasi preventif berbasis riset herbal ilmiah terbaik, dirancang khusus dalam sediaan kapsul lunak premium yang ramah dan mudah dikonsumsi oleh remaja putri secara praktis.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Fitur 1 -->
+                    <div class="bg-pastelGreen-100 border border-pastelGreen-200 rounded-2xl p-6 hover:shadow-xl transition-all space-y-4">
+                        <div class="w-12 h-12 bg-pastelPink-100 rounded-xl flex items-center justify-center text-pastelPink-600 text-xl"><i class="fa-solid fa-flask"></i></div>
+                        <h3 class="text-lg font-bold text-pastelGreen-800">Mikroenkapsulasi Presisi</h3>
+                        <p class="text-pastelGreen-700 text-xs leading-relaxed">
+                            Bahan aktif dibungkus dengan dinding tipis polisakarida pangan alami, melindungi Andrografolida dan Kurkumin agar tahan terhadap degradasi asam lambung dan terserap optimal di epitel usus halus.
+                        </p>
+                    </div>
+
+                    <!-- Fitur 2 -->
+                    <div class="bg-pastelGreen-100 border border-pastelGreen-200 rounded-2xl p-6 hover:shadow-xl transition-all space-y-4">
+                        <div class="w-12 h-12 bg-pastelPink-100 rounded-xl flex items-center justify-center text-pastelPink-600 text-xl"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <h3 class="text-lg font-bold text-pastelGreen-800">Double Action Sinergi</h3>
+                        <p class="text-pastelGreen-700 text-xs leading-relaxed">
+                            Sambiloto bertugas meningkatkan translokasi insulin GLUT-4 dan menormalkan sekresi androgen. Temulawak menetralkan peroksidasi lipid sel ovarium agar perkembangan sel telur tidak terganggu.
+                        </p>
+                    </div>
+
+                    <!-- Fitur 3 -->
+                    <div class="bg-pastelGreen-100 border border-pastelGreen-200 rounded-2xl p-6 hover:shadow-xl transition-all space-y-4">
+                        <div class="w-12 h-12 bg-pastelPink-100 rounded-xl flex items-center justify-center text-pastelPink-600 text-xl"><i class="fa-solid fa-capsules"></i></div>
+                        <h3 class="text-lg font-bold text-pastelGreen-800">Formulasi Kapsul Lunak</h3>
+                        <p class="text-pastelGreen-700 text-xs leading-relaxed">
+                            Penyelimutan rasa pahit Sambiloto terakomodasi sempurna di dalam struktur kapsul lunak (Softgel). Bebas bau herbal menyengat, sangat higienis, dan dikemas praktis dalam bentuk strip isi 6 kapsul.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Banner Informasi Edukasi & Promosi Campuran -->
+                <div class="mt-16 bg-gradient-to-r from-pastelGreen-700 to-pastelGreen-800 border border-pastelGreen-800 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl">
+                    <div class="absolute right-0 bottom-0 top-0 opacity-10 flex items-center justify-center pointer-events-none">
+                        <i class="fa-solid fa-dna text-[200px] text-pastelPink-100"></i>
+                    </div>
+                    <div class="max-w-2xl space-y-6 relative z-10">
+                        <span class="bg-pastelPink-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Himbauan Sehat Preventif</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-pastelPink-50">Kombinasi Pola Hidup Sehat & Biosuplemen Ovario-Guard</h3>
+                        <p class="text-pastelGreen-100 text-sm leading-relaxed">
+                            Biosuplemen herbal kami akan bekerja maksimal 100% apabila diiringi dengan gaya hidup aktif. Lakukan olahraga kardio sedang minimal 30 menit per hari, batasi asupan gula sederhana, dan konsumsi biosuplemen Ovario-Guard kapsul lunak sesuai dosis pencegahan harian.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <div class="flex items-center space-x-2 text-xs bg-pastelGreen-600/50 border border-pastelGreen-500 px-3 py-2 rounded-lg">
+                                <i class="fa-solid fa-check text-pastelPink-300"></i>
+                                <span>Kemasan 30 Kapsul Lunak</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-xs bg-pastelGreen-600/50 border border-pastelGreen-500 px-3 py-2 rounded-lg">
+                                <i class="fa-solid fa-check text-pastelPink-300"></i>
+                                <span>100% Organik Halal</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-xs bg-pastelGreen-600/50 border border-pastelGreen-500 px-3 py-2 rounded-lg">
+                                <i class="fa-solid fa-check text-pastelPink-300"></i>
+                                <span>Kolaborasi Edu-Guard</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chatbot AI Konsultan Reproduksi -->
+        <section id="ai-konsultasi" class="py-20 bg-pastelGreen-50 bg-grid">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center space-y-4 mb-10">
+                    <span class="bg-pastelPink-100 border border-pastelPink-200 text-pastelPink-700 text-xs font-extrabold uppercase px-3 py-1.5 rounded-full inline-block">Interactive AI Assistant</span>
+                    <h2 class="text-3xl font-extrabold text-pastelGreen-800">Konsultasikan Kesehatan Reproduksimu</h2>
+                    <p class="text-pastelGreen-600 text-sm max-w-xl mx-auto">Butuh info lanjut tentang gejala PCOS, kegunaan sambiloto-temulawak, atau tips diet remaja obesitas? Tanyakan langsung pada sistem cerdas AI kami.</p>
+                </div>
+
+                <!-- Chat Container (No stark white, using soft pastelPink-50) -->
+                <div class="bg-pastelPink-50 border border-pastelPink-200 rounded-3xl overflow-hidden shadow-2xl flex flex-col h-[500px]">
+                    <!-- Chat Header -->
+                    <div class="bg-gradient-to-r from-pastelGreen-600 to-pastelGreen-700 px-6 py-4 flex items-center justify-between text-white border-b border-pastelGreen-600">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-pastelGreen-800/20 border border-pastelGreen-500/30 flex items-center justify-center text-white text-lg">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-pastelPink-50">Ovario-Guard AI Guard</h4>
+                                <span class="text-[10px] text-pastelGreen-200 flex items-center"><span class="w-1.5 h-1.5 bg-pastelPink-300 rounded-full mr-1.5 animate-pulse"></span>Online & Siap Membantu</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-pastelPink-600 text-white px-2.5 py-1 rounded-full font-bold border border-pastelPink-500">Gemini 2.5 Flash</span>
+                    </div>
+
+                    <!-- Chat Messages area -->
+                    <div id="chat-messages" class="flex-grow p-6 overflow-y-auto space-y-4 bg-pastelGreen-50/50">
+                        <!-- Bot Welcome Message (Custom soft container) -->
+                        <div class="flex items-start space-x-3 max-w-[85%]">
+                            <div class="w-8 h-8 rounded-full bg-pastelGreen-100 flex items-center justify-center text-pastelGreen-700 text-xs shrink-0 border border-pastelGreen-200"><i class="fa-solid fa-robot"></i></div>
+                            <div class="bg-pastelPink-100 border border-pastelPink-200 shadow-sm rounded-2xl p-4 text-xs text-pastelGreen-800 space-y-2">
+                                <p>Halo! Saya adalah <strong>AI Guard</strong> dari Ovario-Guard. Saya dilatih khusus untuk memberikan edukasi seputar PCOS, gejala ketidakseimbangan hormon pada remaja obesitas, serta manfaat Sambiloto & Temulawak.</p>
+                                <p>Silakan tanyakan apa saja yang ingin kamu ketahui!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suggestion Chips -->
+                    <div class="px-6 py-2 bg-pastelGreen-100/70 border-t border-pastelGreen-200 flex flex-wrap gap-2">
+                        <button onclick="sendPresetPrompt('Mengapa penderita obesitas lebih gampang terkena PCOS?')" class="text-[10px] bg-pastelPink-50 hover:bg-pastelPink-100 text-pastelPink-700 border border-pastelPink-200 px-3 py-1.5 rounded-full font-bold transition-all">Mengapa Obesitas memicu PCOS?</button>
+                        <button onclick="sendPresetPrompt('Bagaimana cara kerja Sambiloto dalam menurunkan resistensi insulin?')" class="text-[10px] bg-pastelPink-50 hover:bg-pastelPink-100 text-pastelPink-700 border border-pastelPink-200 px-3 py-1.5 rounded-full font-bold transition-all">Cara Kerja Sambiloto</button>
+                        <button onclick="sendPresetPrompt('Apa keunggulan teknologi mikroenkapsulasi pada Ovario-Guard?')" class="text-[10px] bg-pastelPink-50 hover:bg-pastelPink-100 text-pastelPink-700 border border-pastelPink-200 px-3 py-1.5 rounded-full font-bold transition-all">Keunggulan Mikroenkapsulasi</button>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="p-4 border-t border-pastelPink-200 bg-pastelPink-100">
+                        <form id="chat-form" class="flex items-center space-x-2">
+                            <input type="text" id="chat-input" placeholder="Tulis pertanyaanmu di sini..." required class="flex-grow bg-pastelGreen-50 border border-pastelGreen-200 text-pastelGreen-800 placeholder-pastelGreen-400 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-pastelGreen-600/20 focus:border-pastelGreen-600 transition-all">
+                            <button type="submit" class="bg-pastelGreen-600 hover:bg-pastelGreen-700 text-white rounded-xl w-10 h-10 flex items-center justify-center shadow-md shadow-pastelGreen-600/20 shrink-0 transition-all">
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-pastelGreen-800 text-pastelGreen-200 py-12 border-t border-pastelGreen-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand Info -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-pastelPink-500 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-shield-halved text-sm"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white tracking-tight">OVARIO<span class="text-pastelPink-300">-GUARD</span></span>
+                    </div>
+                    <p class="text-xs text-pastelGreen-200/80 leading-relaxed max-w-sm">
+                        Platform edukatif & promotif independen untuk mencegah timbulnya Sindrom Ovarium Polikistik (PCOS) pada remaja obesitas menggunakan pendekatan terukur biologi molekuler mikroenkapsulasi tanaman herbal Indonesia.
+                    </p>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div>
+                    <h5 class="text-sm font-bold text-pastelPink-300 mb-4">Navigasi</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#beranda" class="hover:text-pastelPink-300 transition-colors">Beranda</a></li>
+                        <li><a href="#edukasi" class="hover:text-pastelPink-300 transition-colors">PCOS & Sains</a></li>
+                        <li><a href="#kalkulator" class="hover:text-pastelPink-300 transition-colors">Kalkulator Risiko</a></li>
+                        <li><a href="#produk" class="hover:text-pastelPink-300 transition-colors">Suplemen Kita</a></li>
+                    </ul>
+                </div>
+
+                <!-- Disclaimer Penting -->
+                <div>
+                    <h5 class="text-sm font-bold text-pastelPink-300 mb-4">Disclaimer Medis</h5>
+                    <p class="text-[11px] text-pastelGreen-200/60 leading-relaxed">
+                        Seluruh informasi, kalkulator risiko, dan percakapan AI di platform Ovario-Guard bertujuan untuk keperluan edukasi kesehatan promotif-preventif awal. Tidak ditujukan untuk mendiagnosis secara mutlak. Konsultasikan kondisi Anda kepada dokter spesialis obstetri dan ginekologi terdekat.
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-pastelGreen-700 mt-12 pt-6 text-center text-xs text-pastelGreen-300">
+                <p>&copy; 2026 OVARIO-GUARD. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p class="mt-1">Dirancang untuk Kampanye Kesehatan Reproduksi Preventif Indonesia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Logic -->
+    <script>
+        // ----------------- MOBILE MENU TOGGLE -----------------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // ----------------- SCIENCE HUB TAB NAVIGATION -----------------
+        function switchTab(tabId) {
+            // Sembunyikan semua konten tab
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            // Tampilkan tab yang dipilih
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+
+            // Setel ulang semua tombol tab ke status tidak aktif
+            const tabs = [
+                'pcos-obese',
+                'sambiloto-science',
+                'temulawak-science',
+                'microcapsule-tech'
+            ];
+
+            tabs.forEach(tab => {
+                const button = document.getElementById(`tab-${tab}`);
+                const iconContainer = button.querySelector('span');
+                
+                if (tab === tabId) {
+                    button.className = "w-full text-left p-4 rounded-xl font-bold transition-all border flex items-center space-x-4 bg-pastelPink-50 border-pastelPink-300 shadow-sm text-pastelPink-700";
+                    iconContainer.className = "w-10 h-10 rounded-lg bg-pastelPink-200 flex items-center justify-center text-pastelPink-700 text-lg";
+                } else {
+                    button.className = "w-full text-left p-4 rounded-xl font-bold transition-all border flex items-center space-x-4 bg-transparent border-transparent text-pastelGreen-700 hover:bg-pastelPink-50/60";
+                    iconContainer.className = "w-10 h-10 rounded-lg bg-pastelGreen-200/70 flex items-center justify-center text-pastelGreen-600 text-lg";
+                }
+            });
+        }
+
+        // ----------------- INTERACTIVE PCOS RISK CALCULATOR -----------------
+        function calculatePCOSRisk() {
+            const weight = parseFloat(document.getElementById('calc-weight').value);
+            const height = parseFloat(document.getElementById('calc-height').value) / 100; // cm to meters
+
+            if (!weight || !height || weight <= 0 || height <= 0) {
+                alert("Harap masukkan data Tinggi dan Berat Badan yang valid.");
+                return;
+            }
+
+            // Hitung BMI
+            const bmi = weight / (height * height);
+            let bmiCategory = "";
+            let bmiScore = 0;
+
+            if (bmi < 18.5) {
+                bmiCategory = "Kekurangan Berat Badan";
+                bmiScore = 0;
+            } else if (bmi < 23) {
+                bmiCategory = "Berat Badan Normal";
+                bmiScore = 5;
+            } else if (bmi < 25) {
+                bmiCategory = "Kelebihan Berat Badan (Overweight)";
+                bmiScore = 15;
+            } else {
+                bmiCategory = "Obesitas";
+                bmiScore = 30; // Obesitas adalah trigger resistensi insulin paling tinggi
+            }
+
+            // Ambil Skor Menstruasi
+            const menstruationScore = parseInt(document.querySelector('input[name="calc-menstruation"]:checked').value);
+
+            // Ambil Skor Gejala Fisik
+            let symptomsScore = 0;
+            if (document.getElementById('calc-hirsutism').checked) symptomsScore += parseInt(document.getElementById('calc-hirsutism').value);
+            if (document.getElementById('calc-acne').checked) symptomsScore += parseInt(document.getElementById('calc-acne').value);
+            if (document.getElementById('calc-acanthosis').checked) symptomsScore += parseInt(document.getElementById('calc-acanthosis').value);
+            if (document.getElementById('calc-heredity').checked) symptomsScore += parseInt(document.getElementById('calc-heredity').value);
+
+            // Hitung Skor Total
+            const totalScore = bmiScore + menstruationScore + symptomsScore;
+
+            // Penentuan Kategori Risiko
+            let riskLevel = "";
+            let riskClass = "";
+            let recommendation = "";
+
+            if (totalScore <= 20) {
+                riskLevel = "Rendah";
+                riskClass = "bg-pastelGreen-600 text-white border border-pastelGreen-700";
+                recommendation = "Kondisi metabolisme dan hormon reproduksi Anda dinilai cukup prima. Tetap jaga pola makan gizi seimbang, kurangi konsumsi makanan cepat saji instan, dan pertahankan rutinitas olahraga Anda. Konsumsi Ovario-Guard secara berkala dapat membantu menjaga kesehatan metabolisme ovarium.";
+            } else if (totalScore <= 50) {
+                riskLevel = "Sedang / Menengah";
+                riskClass = "bg-pastelPink-500 text-white border border-pastelPink-600";
+                recommendation = "Anda memiliki indikasi risiko PCOS sedang. Nilai BMI atau siklus mentruasi Anda menunjukkan tanda awal gangguan metabolik reproduksi. Sangat disarankan untuk memulai diet rendah gula sederhana, melakukan aktivitas aerobik 150 menit seminggu, dan mengonsumsi biosuplemen Ovario-Guard kapsul lunak secara teratur untuk mengaktifkan kembali responsivitas reseptor insulin sel telur Anda.";
+            } else {
+                riskLevel = "Tinggi";
+                riskClass = "bg-pastelPink-700 text-white border border-pastelPink-800";
+                recommendation = "Skor Anda menunjukkan kerentanan tinggi terhadap PCOS. Kami sangat menyarankan Anda berkonsultasi langsung dengan Dokter Spesialis Kebidanan & Kandungan (Sp.OG) atau Spesialis Endokrinologi untuk tes ultrasonografi (USG transvaginal/abdominal) dan cek darah hormonal. Sebagai langkah preventif harian, mulailah meminimalkan berat badan minimal 5-10%, hindari karbohidrat olahan, dan dukung dengan biosuplemen Ovario-Guard guna membantu menghambat keparahan kista ovarium.";
+            }
+
+            // Tampilkan Hasil di UI
+            document.getElementById('result-bmi').innerText = bmi.toFixed(1);
+            document.getElementById('result-bmi-cat').innerText = bmiCategory;
+            document.getElementById('result-risk-level').innerText = riskLevel;
+            document.getElementById('result-status-card').className = `p-3 rounded-xl text-center flex flex-col justify-center ${riskClass}`;
+            document.getElementById('result-recommendation').innerText = recommendation;
+
+            // Sembunyikan Form input dan Tampilkan Hasil
+            document.getElementById('pcos-calc-form').classList.add('hidden');
+            document.getElementById('calculator-result').classList.remove('hidden');
+        }
+
+        function resetCalculator() {
+            document.getElementById('pcos-calc-form').reset();
+            document.getElementById('calculator-result').classList.add('hidden');
+            document.getElementById('pcos-calc-form').classList.remove('hidden');
+        }
+
+        // ----------------- INTEGRATED GEMINI AI SYSTEM -----------------
+        const apiKey = ""; // API Key disisipkan oleh environment server runtime secara otomatis
+        
+        // System Prompt untuk menyesuaikan karakter AI agar fokus pada Biosuplemen & PCOS Remaja Obesitas
+        const systemPrompt = `
+        Anda adalah Ovario-Guard AI Guard, asisten AI edukatif, ramah, dan informatif yang ahli di bidang kesehatan reproduksi remaja putri, nutrisi metabolik, serta obat herbal bersumber dari riset bio-medis.
+        Tugas utama Anda adalah:
+        1. Menjawab pertanyaan tentang PCOS (Sindrom Ovarium Polikistik), terutama kaitannya dengan remaja obesitas dan resistensi insulin.
+        2. Menjelaskan secara ilmiah namun mudah dipahami mengapa ekstrak Sambiloto (Andrografolida) dan Temulawak (Kurkumin) berkhasiat mencegah PCOS.
+        3. Menjelaskan keunggulan teknologi mikroenkapsulasi dalam biosuplemen Ovario-Guard (menghilangkan rasa pahit sambiloto, meningkatkan penyerapan bioavailabilitas bahan aktif hingga 3.5 kali lipat, melindungi dari asam lambung).
+        4. Menjelaskan sediaan produk Ovario-Guard yang berbentuk Kapsul Lunak (Softgel) isi 30 kapsul per box yang sangat praktis dan nyaman untuk dikonsumsi remaja.
+        5. Memberikan saran pencegahan preventif seperti olahraga, pola makan rendah karbohidrat sederhana, dan konsumsi biosuplemen Ovario-Guard.
+        6. Selalu sertakan himbauan ramah untuk tetap berkonsultasi ke dokter Sp.OG jika gejala memburuk, karena AI ini adalah langkah promotif-preventif awal.
+        7. Jawab selalu dalam Bahasa Indonesia yang penuh empati, komunikatif untuk remaja putri dan orang tua. Jaga jawaban agar padat, jelas, dan rapi dalam format paragraf yang enak dibaca.
+        `;
+
+        const chatMessages = document.getElementById('chat-messages');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+
+        // Fungsi bantu untuk menambahkan balon chat (no stark white, using pastel boxes)
+        function appendMessage(sender, text) {
+            const messageDiv = document.createElement('div');
+            if (sender === 'user') {
+                messageDiv.className = "flex items-start justify-end space-x-3 max-w-[85%] ml-auto";
+                messageDiv.innerHTML = `
+                    <div class="bg-pastelGreen-600 text-white rounded-2xl p-4 text-xs shadow-sm border border-pastelGreen-700">
+                        <p>${text}</p>
+                    </div>
+                `;
+            } else {
+                messageDiv.className = "flex items-start space-x-3 max-w-[85%]";
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-pastelGreen-100 flex items-center justify-center text-pastelGreen-700 text-xs shrink-0 border border-pastelGreen-200"><i class="fa-solid fa-robot"></i></div>
+                    <div class="bg-pastelPink-100 border border-pastelPink-200 shadow-sm rounded-2xl p-4 text-xs text-pastelGreen-800 space-y-2">
+                        <p>${text}</p>
+                    </div>
+                `;
+            }
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Kirim Prompt Otomatis saat klik chips edukasi
+        function sendPresetPrompt(text) {
+            chatInput.value = text;
+            chatForm.dispatchEvent(new Event('submit'));
+        }
+
+        // Panggil API Gemini dengan penanganan Exponential Backoff
+        async function fetchGeminiResponse(userQuery) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let delay = 1000;
+            const maxRetries = 5;
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text || "Maaf, saya tidak menangkap jawaban. Bisa Anda ulangi kembali?";
+                    }
+
+                    if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                        continue;
+                    }
+
+                    throw new Error(`Koneksi Gagal: ${response.statusText}`);
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        throw error;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+            throw new Error("Gagal terhubung setelah beberapa percobaan retrying.");
+        }
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userText = chatInput.value.trim();
+            if (!userText) return;
+
+            // Tampilkan pesan pengguna
+            appendMessage('user', userText);
+            chatInput.value = '';
+
+            // Tampilkan efek Loading / Mengetik
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = "flex items-start space-x-3 max-w-[85%] id-loading-message";
+            loadingDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-pastelGreen-100 flex items-center justify-center text-pastelGreen-700 text-xs shrink-0 border border-pastelGreen-200"><i class="fa-solid fa-robot animate-spin"></i></div>
+                <div class="bg-pastelPink-100 border border-pastelPink-200 shadow-sm rounded-2xl p-4 text-xs text-pastelGreen-500">
+                    <span class="flex items-center"><i class="fa-solid fa-circle-notch animate-spin mr-2"></i>AI Guard sedang berpikir dan memformulasikan jawaban medis...</span>
+                </div>
+            `;
+            chatMessages.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const aiResponseText = await fetchGeminiResponse(userText);
+                
+                // Bersihkan loading dan pasang respon asli
+                const loadingMsg = chatMessages.querySelector('.id-loading-message');
+                if (loadingMsg) chatMessages.removeChild(loadingMsg);
+                
+                // Format response to replace newlines beautifully
+                const formattedResponse = aiResponseText.replace(/\n/g, "<br>");
+                appendMessage('bot', formattedResponse);
+            } catch (error) {
+                const loadingMsg = chatMessages.querySelector('.id-loading-message');
+                if (loadingMsg) chatMessages.removeChild(loadingMsg);
+                
+                appendMessage('bot', "Aduh, maaf sekali ada gangguan koneksi server saat memproses jawaban Anda. Silakan ulangi beberapa saat lagi atau cek jaringan internet Anda.");
+            }
+        });
+    </script>
+</body>
+</html>
